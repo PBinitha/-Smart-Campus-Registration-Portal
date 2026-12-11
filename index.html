@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Campus Registration Portal</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f7ff;
+    color: #24344d;
+}
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+nav button {
+    border: none;
+    background: none;
+    margin-left: 15px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #24344d;
+}
+
+nav button:hover {
+    color: #2563eb;
+}
+
+.hero {
+    padding: 85px 10%;
+    text-align: center;
+    background: linear-gradient(120deg,#dbeafe,#eff6ff);
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #1e40af;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+    font-size: 15px;
+}
+
+.btn:hover {
+    background: #1e40af;
+}
+
+section {
+    padding: 55px 8%;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #1e40af;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #dce4f0;
+}
+
+.card h3 {
+    margin: 12px 0;
+    color: #2563eb;
+}
+
+.card p {
+    line-height: 1.5;
+}
+
+.form-box {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #dce4f0;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+label {
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+
+.result {
+    background: #dcfce7;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    color: #166534;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #dbeafe;
+}
+
+footer {
+    background: #1e3a8a;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.status {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    nav button {
+        margin: 5px;
+    }
+
+    .form-box {
+        padding: 18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">🎓 SMART CAMPUS</div>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('register')">Register</button>
+<button onclick="show('track')">Track Status</button>
+<button onclick="show('admin')">Admin</button>
+</nav>
+
+</header>
+
+
+<!-- HOME PAGE -->
+
+<div id="home">
+
+<div class="hero">
+
+<h1>Your Future Starts Here!</h1>
+
+<p>
+A smarter, faster and easier way to begin your
+academic journey. Register online, select your course,
+upload documents and track your application.
+</p>
+
+<button class="btn" onclick="show('register')">
+Get Started
+</button>
+
+</div>
+
+<section>
+
+<h2>Our Features</h2>
+
+<div class="features">
+
+<div class="card">
+<h3>👨‍🎓 Student Sign Up</h3>
+<p>Create your student account easily.</p>
+</div>
+
+<div class="card">
+<h3>📝 Online Registration</h3>
+<p>Fill in your personal and academic details.</p>
+</div>
+
+<div class="card">
+<h3>📚 Course Selection</h3>
+<p>Choose your preferred department and course.</p>
+</div>
+
+<div class="card">
+<h3>📁 Document Upload</h3>
+<p>Submit all required documents online.</p>
+</div>
+
+<div class="card">
+<h3>📊 Status Tracking</h3>
+<p>Check your application progress anytime.</p>
+</div>
+
+<div class="card">
+<h3>🖥️ Admin Dashboard</h3>
+<p>Manage and approve student applications.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Registration Process</h2>
+
+<div class="features">
+
+<div class="card">1. Create Account</div>
+<div class="card">2. Fill Form</div>
+<div class="card">3. Select Course</div>
+<div class="card">4. Upload Documents</div>
+<div class="card">5. Submit</div>
+<div class="card">6. Track Status</div>
+
+</div>
+
+</section>
+
+</div>
+
+
+<!-- REGISTRATION FORM -->
+
+<div id="register" class="hidden">
+
+<section>
+
+<h2>Student Registration Form</h2>
+
+<div class="form-box">
+
+<form id="studentForm">
+
+<label>Student Full Name</label>
+<input type="text" id="name" required>
+
+<label>Email Address</label>
+<input type="email" id="email" required>
+
+<label>Mobile Number</label>
+<input type="tel" id="phone" pattern="[0-9]{10}" maxlength="10" required>
+
+<label>Date of Birth</label>
+<input type="date" id="dob" required>
+
+<label>Gender</label>
+<select id="gender" required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Address</label>
+<input type="text" id="address" required>
+
+<label>Previous School / College</label>
+<input type="text" id="previous" required>
+
+<label>Department</label>
+<select id="department" required>
+<option value="">Select Department</option>
+<option>Computer Science</option>
+<option>Artificial Intelligence and Machine Learning</option>
+<option>Electronics and Communication</option>
+<option>Mechanical Engineering</option>
+<option>Commerce</option>
+<option>Science</option>
+</select>
+
+<label>Course / Program</label>
+<select id="course" required>
+<option value="">Select Course</option>
+<option>B.E.</option>
+<option>B.Tech</option>
+<option>BCA</option>
+<option>BBA</option>
+<option>B.Com</option>
+<option>B.Sc</option>
+</select>
+
+<label>Academic Year</label>
+<select id="year" required>
+<option value="">Select Academic Year</option>
+<option>2026-2027</option>
+<option>2027-2028</option>
+</select>
+
+<label>Upload Photograph</label>
+<input type="file" id="photo" accept="image/*" required>
+
+<label>Upload Marks Card</label>
+<input type="file" id="marks" accept=".pdf,.jpg,.jpeg,.png" required>
+
+<label>Upload Transfer Certificate</label>
+<input type="file" id="tc" accept=".pdf,.jpg,.jpeg,.png" required>
+
+<button class="btn" type="submit">
+Submit Application
+</button>
+
+</form>
+
+<div id="success" class="result hidden"></div>
+
+</div>
+
+</section>
+
+</div>
+
+
+<!-- TRACK STATUS -->
+
+<div id="track" class="hidden">
+
+<section>
+
+<h2>Track Your Application</h2>
+
+<div class="form-box">
+
+<label>Enter Application ID</label>
+
+<input type="text" id="searchID"
+placeholder="Example: SC123456">
+
+<button class="btn" onclick="trackApplication()">
+Check Status
+</button>
+
+<div id="trackingResult"></div>
+
+</div>
+
+</section>
+
+</div>
+
+
+<!-- ADMIN DASHBOARD -->
+
+<div id="admin" class="hidden">
+
+<section>
+
+<h2>Admin Dashboard</h2>
+
+<div class="form-box">
+
+<p><b>Demo Admin Access</b></p>
+<p>Email: admin@smartcampus.com</p>
+<p>Password: admin123</p>
+
+<br>
+
+<label>Admin Email</label>
+<input type="email" id="adminEmail">
+
+<label>Password</label>
+<input type="password" id="adminPassword">
+
+<button class="btn" onclick="adminLogin()">
+Login
+</button>
+
+<div id="adminPanel" class="hidden">
+
+<h2>Student Applications</h2>
+
+<div class="features">
+
+<div class="card">
+<h3>Total Students</h3>
+<h2 id="total">0</h2>
+</div>
+
+<div class="card">
+<h3>Approved</h3>
+<h2 id="approved">0</h2>
+</div>
+
+<div class="card">
+<h3>Pending</h3>
+<h2 id="pending">0</h2>
+</div>
+
+</div>
+
+<div style="overflow-x:auto">
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Course</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="studentList"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+
+<footer>
+
+<h3>SMART CAMPUS</h3>
+
+<p>Smart School & College Registration Portal</p>
+
+<p>Making Student Registration Simple and Digital.</p>
+
+</footer>
+
+
+<script>
+
+function show(page) {
+
+document.querySelectorAll('#home,#register,#track,#admin')
+.forEach(el => el.classList.add('hidden'));
+
+document.getElementById(page).classList.remove('hidden');
+
+window.scrollTo(0,0);
+
+}
+
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+document.getElementById("studentForm")
+.addEventListener("submit", function(e) {
+
+e.preventDefault();
+
+let id = "SC" + Math.floor(100000 + Math.random() * 900000);
+
+let student = {
+
+id: id,
+
+name: document.getElementById("name").value,
+
+email: document.getElementById("email").value,
+
+phone: document.getElementById("phone").value,
+
+dob: document.getElementById("dob").value,
+
+gender: document.getElementById("gender").value,
+
+address: document.getElementById("address").value,
+
+previous: document.getElementById("previous").value,
+
+department: document.getElementById("department").value,
+
+course: document.getElementById("course").value,
+
+year: document.getElementById("year").value,
+
+photo: document.getElementById("photo").files[0]?.name,
+
+marks: document.getElementById("marks").files[0]?.name,
+
+tc: document.getElementById("tc").files[0]?.name,
+
+status: "Submitted"
+
+};
+
+if(students.some(s => s.email.toLowerCase() === student.email.toLowerCase())) {
+    alert("This email is already registered!");
+    return;
+}
+
+students.push(student);
+
+localStorage.setItem("students",JSON.stringify(students));
+
+document.getElementById("success").classList.remove("hidden");
+
+document.getElementById("success").innerHTML =
+
+"<h3>Application Submitted Successfully!</h3>" +
+
+"<p>Your Application ID: <b>" + id + "</b></p>" +
+
+"<p>Please save your Application ID to track your status.</p>";
+
+document.getElementById("studentForm").reset();
+
+});
+
+
+function trackApplication() {
+
+let id = document.getElementById("searchID").value.trim();
+
+let student = students.find(s => s.id === id);
+
+let result = document.getElementById("trackingResult");
+
+if(!student) {
+
+result.innerHTML = "<p style='color:red'>Application not found.</p>";
+
+return;
+
+}
+
+result.innerHTML =
+
+"<div class='result'>" +
+
+"<h3>Application Details</h3>" +
+
+"<p>Name: " + student.name + "</p>" +
+
+"<p>Course: " + student.course + "</p>" +
+
+"<p>Application ID: " + student.id + "</p>" +
+
+"<p>Application Status: <b>" + student.status + "</b></p>" +
+
+"</div>";
+
+}
+
+
+function adminLogin() {
+
+let email = document.getElementById("adminEmail").value;
+
+let password = document.getElementById("adminPassword").value;
+
+if(email === "admin@smartcampus.com" && password === "admin123") {
+
+document.getElementById("adminPanel").classList.remove("hidden");
+
+loadStudents();
+
+} else {
+
+alert("Invalid Admin Credentials!");
+
+}
+
+}
+
+
+function loadStudents() {
+
+students = JSON.parse(localStorage.getItem("students")) || [];
+
+document.getElementById("total").innerText = students.length;
+
+document.getElementById("approved").innerText =
+students.filter(s => s.status === "Approved").length;
+
+document.getElementById("pending").innerText =
+students.filter(s => s.status === "Submitted").length;
+
+let list = document.getElementById("studentList");
+
+list.innerHTML = "";
+
+students.forEach((s,index) => {
+
+let row = document.createElement("tr");
+
+let values = [s.id,s.name,s.course,s.status];
+
+values.forEach(value => {
+
+let cell = document.createElement("td");
+
+cell.textContent = value;
+
+row.appendChild(cell);
+
+});
+
+let action = document.createElement("td");
+
+let approve = document.createElement("button");
+
+approve.innerText = "Approve";
+
+approve.className = "btn";
+
+approve.onclick = () => updateStatus(index,"Approved");
+
+let reject = document.createElement("button");
+
+reject.innerText = "Reject";
+
+reject.className = "btn";
+
+reject.onclick = () => updateStatus(index,"Rejected");
+
+action.append(approve,reject);
+
+row.appendChild(action);
+
+list.appendChild(row);
+
+});
+
+}
+
+
+function updateStatus(index,status) {
+
+students = JSON.parse(localStorage.getItem("students")) || [];
+
+students[index].status = status;
+
+localStorage.setItem("students",JSON.stringify(students));
+
+loadStudents();
+
+alert("Application status updated!");
+
+}
+
+</script>
+
+</body>
+</html>
